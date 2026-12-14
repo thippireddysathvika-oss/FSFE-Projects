@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Student Career Guidance and Counselling Portal" />
+    <title>CareerPath - Student Guidance Portal</title>
+    <style>
+      :root {
+        --bg: #f4f6f9;
+        --card-bg: #ffffff;
+        --text: #1e293b;
+        --muted: #64748b;
+        --primary: #2563eb;
+        --border: #cbd5e1;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+        line-height: 1.5;
+      }
+
+      header {
+        background-color: var(--card-bg);
+        border-bottom: 1px solid var(--border);
+        padding: 1rem 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 1.2rem;
+      }
+
+      nav a {
+        text-decoration: none;
+        color: var(--text);
+        font-weight: bold;
+        font-size: 0.95rem;
+      }
+
+      main {
+        max-width: 960px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+
+      .intro {
+        margin-bottom: 2rem;
+      }
+
+      .intro h1 {
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        margin-bottom: 0.5rem;
+      }
+
+      .filter-bar {
+        display: flex;
+        gap: 0.75rem;
+        margin-bottom: 1.5rem;
+        flex-wrap: wrap;
+      }
+
+      input, select, button {
+        padding: 0.6rem 0.8rem;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        font-size: 0.95rem;
+      }
+
+      input[type="search"] {
+        flex: 1;
+        min-width: 200px;
+      }
+
+      .career-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1rem;
+        margin-bottom: 2.5rem;
+      }
+
+      .card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 1.2rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 0.6rem;
+      }
+
+      .tag {
+        font-size: 0.8rem;
+        color: var(--primary);
+        font-weight: bold;
+      }
+
+      .btn {
+        background-color: var(--primary);
+        color: white;
+        border: none;
+        cursor: pointer;
+        font-weight: bold;
+      }
+
+      .btn:hover {
+        opacity: 0.9;
+      }
+
+      .booking-box {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 1.5rem;
+        max-width: 500px;
+      }
+
+      .form-row {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+        margin-top: 0.9rem;
+      }
+
+      .status-msg {
+        margin-top: 0.8rem;
+        font-size: 0.9rem;
+        color: #15803d;
+        font-weight: bold;
+      }
+
+      footer {
+        text-align: center;
+        padding: 1.5rem;
+        color: var(--muted);
+        font-size: 0.85rem;
+        margin-top: 2rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>CareerPath</strong>
+      <nav aria-label="Main menu">
+        <ul>
+          <li><a href="#careers">Careers</a></li>
+          <li><a href="#book">Counselling</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="intro">
+        <h1>Student Career Guidance Portal</h1>
+        <p style="color: var(--muted);">
+          Browse available career tracks and request a basic counselling slot. (More modules coming soon)
+        </p>
+      </section>
+
+      <section id="careers">
+        <div class="filter-bar">
+          <input
+            type="search"
+            id="searchBox"
+            placeholder="Search career role..."
+            aria-label="Search career role"
+          />
+          <select id="categorySelect" aria-label="Filter by stream">
+            <option value="All">All Streams</option>
+            <option value="Tech">Tech</option>
+            <option value="Design">Design</option>
+          </select>
+        </div>
+
+        <div id="careerContainer" class="career-list"></div>
+      </section>
+
+      <section id="book" class="booking-box">
+        <h2>Request Counselling Session</h2>
+        <form id="counsellingForm">
+          <div class="form-row">
+            <label for="stuName">Your Name</label>
+            <input type="text" id="stuName" required placeholder="Enter full name" />
+          </div>
+
+          <div class="form-row">
+            <label for="stuEmail">Email Address</label>
+            <input type="email" id="stuEmail" required placeholder="student@kluniversity.in" />
+          </div>
+
+          <div class="form-row">
+            <label for="selectedTrack">Selected Career Track</label>
+            <input type="text" id="selectedTrack" readonly placeholder="Click 'Select Track' above" required />
+          </div>
+
+          <button type="submit" class="btn" style="margin-top: 1rem;">Submit Request</button>
+          <p id="formStatus" class="status-msg" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <p>Career Guidance Portal Prototype • Batch 13</p>
+    </footer>
+
+    <script>
+      const careers = [
+        { id: 1, title: "Web Developer", stream: "Tech", skills: "HTML, CSS, JavaScript" },
+        { id: 2, title: "Data Analyst", stream: "Tech", skills: "Python, SQL, Excel" },
+        { id: 3, title: "UI/UX Designer", stream: "Design", skills: "Wireframing, Figma, Accessibility" }
+      ];
+
+      const careerContainer = document.getElementById("careerContainer");
+      const searchBox = document.getElementById("searchBox");
+      const categorySelect = document.getElementById("categorySelect");
+      const selectedTrackInput = document.getElementById("selectedTrack");
+      const formStatus = document.getElementById("formStatus");
+
+      function displayCareers() {
+        const text = searchBox.value.toLowerCase();
+        const stream = categorySelect.value;
+
+        const filtered = careers.filter((item) => {
+          const matchStream = stream === "All" || item.stream === stream;
+          const matchText =
+            item.title.toLowerCase().includes(text) ||
+            item.skills.toLowerCase().includes(text);
+          return matchStream && matchText;
+        });
+
+        careerContainer.innerHTML = filtered
+          .map(
+            (career) => `
+            <article class="card">
+              <div>
+                <span class="tag">${career.stream}</span>
+                <h3>${career.title}</h3>
+                <p style="color: var(--muted); font-size: 0.9rem;">Skills: ${career.skills}</p>
+              </div>
+              <button type="button" class="btn" data-title="${career.title}">Select Track</button>
+            </article>
+          `
+          )
+          .join("");
+      }
+
+      careerContainer.addEventListener("click", (e) => {
+        if (e.target.matches("button[data-title]")) {
+          selectedTrackInput.value = e.target.dataset.title;
+          document.getElementById("stuName").focus();
+        }
+      });
+
+      searchBox.addEventListener("input", displayCareers);
+      categorySelect.addEventListener("change", displayCareers);
+
+      document.getElementById("counsellingForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("stuName").value.trim();
+        const track = selectedTrackInput.value;
+        formStatus.textContent = `Request saved for ${name} (${track}). Counsellor assignment pending.`;
+        e.target.reset();
+      });
+
+      displayCareers();
+    </script>
+  </body>
+</html>
